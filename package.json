@@ -1,0 +1,44 @@
+{
+  "name": "jarvis-mern-electron",
+  "version": "0.1.0",
+  "main": "electron/main.js",
+  "scripts": {
+    "bootstrap": "npm run bootstrap:client && npm run bootstrap:server",
+    "bootstrap:client": "cd client && npm install",
+    "bootstrap:server": "cd server && npm install",
+    "client": "npm start --prefix client",
+    "server": "npm start --prefix server",
+    "electron": "wait-on http://localhost:3000 && electron .",
+    "dev": "concurrently \"npm run server\" \"npm run client\" \"npm run electron\"",
+    "build:react": "npm run build --prefix client",
+    "dist": "npm run build:react && electron-builder"
+  },
+  "devDependencies": {
+    "concurrently": "^8.0.0",
+    "wait-on": "^7.0.0",
+    "electron": "^26.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "build": {
+    "appId": "jarvis.ai.desktop",
+    "productName": "Jarvis",
+    "files": [
+      "electron/**/*",
+      "client/build/**/*",
+      "server/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "assets"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
