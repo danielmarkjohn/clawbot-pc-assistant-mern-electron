@@ -1,4 +1,4 @@
-# Jarvis — MERN + Electron Starter (Gemini-ready)
+# MERN + Electron Starter (Gemini-ready)
 
 This is a starter scaffold for a **React (client) + Express (server) + Electron** desktop app
 that talks to a generative model (Gemini). It is meant as a starting point you can run locally,
